@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased font-sans;
+  }
+}
+
+/* Print-specific rules for Seat Allotment Slips and Seating Charts */
+@media print {
+  nav, aside, header, .no-print, button, .sidebar, .navbar {
+    display: none !important;
+  }
+  body, main, #root {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .printable-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+  }
+  .printable-card {
+    border: 2px solid #333 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
